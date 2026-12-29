@@ -12,6 +12,8 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
   copyFileSync(join(BOT_DIR, 'PREDICTED.json'), join(OUTPUT_DIR, 'PREDICTED.json'));
+  // The bind receipt is the whole sandbox output; trading runs live elsewhere.
+  console.log('PREDICTED.json copied for uli-equities-bot');
 } catch (err) {
   console.error(`PREDICTED.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);

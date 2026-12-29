@@ -21,6 +21,8 @@ def main() -> int:
     dst = output_dir / "PREDICTED.json"
     try:
         shutil.copyfile(src, dst)
+        # Mirror of main.ts: the receipt is the only sandbox output.
+        print("PREDICTED.json copied for uli-equities-bot")
     except OSError as exc:
         print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
